@@ -1,0 +1,60 @@
+.app-wrapper {
+  overflow-x: hidden;
+}
+
+/* Scroll Reveal Utilities */
+.reveal {
+  opacity: 0;
+  transition-property: opacity, transform;
+  transition-duration: 1.0s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+/* Animations configurations */
+.reveal-fade {
+  transform: none;
+}
+
+.reveal-up {
+  transform: translateY(50px);
+}
+
+.reveal-down {
+  transform: translateY(-50px);
+}
+
+.reveal-left {
+  transform: translateX(-50px);
+}
+
+.reveal-right {
+  transform: translateX(50px);
+}
+
+.reveal-scale {
+  transform: scale(0.92);
+}
+
+/* Active State (In View) */
+.reveal.in-view {
+  opacity: 1;
+  transform: translate(0) scale(1);
+}
+
+/* Stagger Delay Utilities */
+.delay-100 { transition-delay: 100ms; }
+.delay-200 { transition-delay: 200ms; }
+.delay-300 { transition-delay: 300ms; }
+.delay-400 { transition-delay: 400ms; }
+.delay-500 { transition-delay: 500ms; }
+.delay-600 { transition-delay: 600ms; }
+.delay-700 { transition-delay: 700ms; }
+.delay-800 { transition-delay: 800ms; }
+.delay-900 { transition-delay: 900ms; }
+.delay-1000 { transition-delay: 1000ms; }
+
+/* Custom slow transition for specific premium items */
+.reveal-slow {
+  transition-duration: 1.4s;
+}

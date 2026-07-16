@@ -1,0 +1,114 @@
+.newsletter-section {
+  padding: 80px 0;
+  background: var(--bg-primary);
+}
+
+.newsletter-card {
+  background: var(--bg-dark);
+  border-radius: 24px;
+  padding: 60px 50px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.newsletter-blob {
+  position: absolute;
+  top: -40px;
+  right: -30px;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7b2cbf88, #3a0ca366);
+  pointer-events: none;
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.2s ease;
+}
+
+.newsletter-card:hover .newsletter-blob {
+  transform: scale(1.6) translate(-30px, 30px);
+  opacity: 0.85;
+}
+
+.newsletter-card h2 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--white);
+  margin-bottom: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+.newsletter-card p {
+  color: #b0b0c0;
+  font-size: 0.95rem;
+  margin-bottom: 30px;
+  position: relative;
+  z-index: 1;
+}
+
+.newsletter-form {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  max-width: 480px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.newsletter-form input {
+  flex: 1;
+  padding: 14px 20px;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  outline: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.newsletter-form input::placeholder {
+  color: #8888a0;
+}
+
+.newsletter-form input:focus {
+  border-color: #52b788;
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 0 16px rgba(82, 183, 136, 0.2);
+}
+
+.newsletter-btn {
+  background: var(--accent-green);
+  color: var(--white);
+  padding: 14px 28px;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.newsletter-btn:hover {
+  background: #52b788;
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 24px rgba(82, 183, 136, 0.4);
+}
+
+@media (max-width: 600px) {
+  .newsletter-card {
+    padding: 40px 24px;
+  }
+
+  .newsletter-card h2 {
+    font-size: 1.8rem;
+  }
+
+  .newsletter-form {
+    flex-direction: column;
+  }
+
+  .newsletter-btn {
+    width: 100%;
+  }
+}
