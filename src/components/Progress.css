@@ -1,6 +1,3 @@
-/* ============================================
-   PROGRESS SECTION
-   ============================================ */
 .progress-section {
   padding: var(--space-6xl) 0;
   background: var(--bg-secondary);
@@ -58,7 +55,6 @@
   100% { transform: translateY(-12px) rotate(8deg); }
 }
 
-/* --- Text Block --- */
 .progress-text-block {
   flex: 1;
 }
@@ -107,9 +103,6 @@
   max-width: 460px;
 }
 
-/* ============================================
-   RESPONSIVE
-   ============================================ */
 @media (max-width: 1024px) {
   .progress-inner {
     gap: var(--space-3xl);

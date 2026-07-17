@@ -1,6 +1,3 @@
-/* ============================================
-   NEWSLETTER SECTION
-   ============================================ */
 .newsletter-section {
   padding: var(--space-6xl) 0;
   background: var(--bg-primary);
@@ -15,7 +12,6 @@
   overflow: hidden;
 }
 
-/* Decorative blob */
 .newsletter-blob {
   position: absolute;
   top: -40px;
@@ -51,7 +47,6 @@
   z-index: 1;
 }
 
-/* --- Form --- */
 .newsletter-form {
   display: flex;
   gap: var(--space-md);
@@ -105,7 +100,6 @@
   transform: translateY(-1px) scale(0.98);
 }
 
-/* --- Success Message --- */
 .newsletter-success {
   display: flex;
   align-items: center;
@@ -139,7 +133,6 @@
   100% { transform: scale(1); }
 }
 
-/* --- Visually Hidden Label --- */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -152,9 +145,6 @@
   border-width: 0;
 }
 
-/* ============================================
-   RESPONSIVE
-   ============================================ */
 @media (max-width: 600px) {
   .newsletter-card {
     padding: var(--space-3xl) var(--space-xl);

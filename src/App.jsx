@@ -27,10 +27,7 @@ function App() {
 
   const toggleTheme = useCallback(() => {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
-  }, []);
-
-  // Smooth scrolling with Lenis
-  useEffect(() => {
+  }, []);  useEffect(() => {
     const lenis = new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -52,10 +49,7 @@ function App() {
       cancelAnimationFrame(rafId);
       lenis.destroy();
     };
-  }, []);
-
-  // Scroll reveal via IntersectionObserver
-  useEffect(() => {
+  }, []);  useEffect(() => {
     const timer = setTimeout(() => {
       const revealElements = document.querySelectorAll('.reveal');
 
@@ -88,13 +82,11 @@ function App() {
 
   return (
     <div className="app-wrapper">
-      {/* Ambient background glows */}
-      <div className="ambient-glow glow-1" aria-hidden="true" />
+            <div className="ambient-glow glow-1" aria-hidden="true" />
       <div className="ambient-glow glow-2" aria-hidden="true" />
       <div className="ambient-glow glow-3" aria-hidden="true" />
 
-      {/* Floating Theme Toggle */}
-      <button
+            <button
         className="theme-toggle"
         onClick={toggleTheme}
         aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}

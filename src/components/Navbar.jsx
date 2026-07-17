@@ -27,10 +27,7 @@ function Navbar() {
       }
       return next;
     });
-  }, []);
-
-  // Close on Escape key
-  useEffect(() => {
+  }, []);  useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape' && menuOpen) {
         closeMenu();
@@ -38,10 +35,7 @@ function Navbar() {
     };
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [menuOpen, closeMenu]);
-
-  // Close on click outside
-  useEffect(() => {
+  }, [menuOpen, closeMenu]);  useEffect(() => {
     const handleClickOutside = (e) => {
       if (menuOpen && navRef.current && !navRef.current.contains(e.target)) {
         closeMenu();

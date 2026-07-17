@@ -1,6 +1,3 @@
-/* ============================================
-   TESTIMONIALS SECTION
-   ============================================ */
 .testimonials-section {
   padding: var(--space-6xl) 0;
   background: var(--bg-secondary);
@@ -18,7 +15,6 @@
   letter-spacing: -0.02em;
 }
 
-/* --- Featured Card --- */
 .testimonial-featured {
   display: flex;
   align-items: center;
@@ -37,7 +33,6 @@
   box-shadow: var(--shadow-lg);
 }
 
-/* --- Left Column (Avatar) --- */
 .testimonial-featured-left {
   display: flex;
   flex-direction: column;
@@ -66,7 +61,6 @@
   object-fit: cover;
 }
 
-/* --- Side Avatar Selector --- */
 .testimonial-side-avatars {
   display: flex;
   gap: var(--space-sm);
@@ -102,7 +96,6 @@
   transform: scale(1.15);
 }
 
-/* --- Right Column (Quote) --- */
 .testimonial-featured-right {
   flex: 1;
 }
@@ -147,7 +140,6 @@
   color: var(--text-light);
 }
 
-/* --- Star Ratings --- */
 .testimonial-stars {
   display: flex;
   gap: 2px;
@@ -164,7 +156,6 @@
   transform: scale(1.3);
 }
 
-/* --- Nav Arrows --- */
 .testimonial-nav {
   display: flex;
   gap: var(--space-sm);
@@ -196,7 +187,6 @@
   transform: scale(0.95);
 }
 
-/* --- Transition Animation --- */
 .anim-fade-slide-in {
   animation: fadeSlideIn 0.5s var(--ease-out-expo) both;
 }
@@ -212,9 +202,6 @@
   }
 }
 
-/* ============================================
-   RESPONSIVE
-   ============================================ */
 @media (max-width: 768px) {
   .testimonial-featured {
     flex-direction: column;

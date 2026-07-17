@@ -2,9 +2,6 @@
   overflow-x: hidden;
 }
 
-/* ============================================
-   SCROLL REVEAL SYSTEM
-   ============================================ */
 .reveal {
   opacity: 0;
   transition-property: opacity, transform;
@@ -13,7 +10,6 @@
   will-change: transform, opacity;
 }
 
-/* Direction variants */
 .reveal-fade {
   transform: none;
 }
@@ -38,15 +34,11 @@
   transform: scale(0.92);
 }
 
-/* Active State */
 .reveal.in-view {
   opacity: 1;
   transform: translate(0) scale(1);
 }
 
-/* ============================================
-   STAGGER DELAY UTILITIES
-   ============================================ */
 .delay-100 { transition-delay: 100ms; }
 .delay-150 { transition-delay: 150ms; }
 .delay-200 { transition-delay: 200ms; }
@@ -61,7 +53,6 @@
 .delay-900 { transition-delay: 900ms; }
 .delay-1000 { transition-delay: 1000ms; }
 
-/* Premium slow reveal for hero elements */
 .reveal-slow {
   transition-duration: 1.2s;
 }

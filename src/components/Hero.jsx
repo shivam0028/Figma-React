@@ -8,15 +8,13 @@ import avatar5 from '../assets/avatar5.png';
 function Hero() {
   return (
     <section className="hero" id="home" aria-label="Hero">
-      {/* Decorative shapes */}
-      <div className="hero-decor tri-1 reveal reveal-scale delay-500" aria-hidden="true" />
+            <div className="hero-decor tri-1 reveal reveal-scale delay-500" aria-hidden="true" />
       <div className="hero-decor tri-2 reveal reveal-scale delay-600" aria-hidden="true" />
       <div className="hero-decor tri-3 reveal reveal-scale delay-700" aria-hidden="true" />
       <div className="hero-decor blob-purple reveal reveal-scale delay-400" aria-hidden="true" />
 
       <div className="container hero-content">
-        {/* Floating avatars */}
-        <div className="floating-avatars" aria-hidden="true">
+                <div className="floating-avatars" aria-hidden="true">
           <div className="float-avatar-wrap av-1 reveal reveal-scale delay-300">
             <img src={avatar1} alt="" className="float-avatar" loading="eager" />
           </div>
