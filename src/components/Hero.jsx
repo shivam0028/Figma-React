@@ -7,30 +7,30 @@ import avatar5 from '../assets/avatar5.png';
 
 function Hero() {
   return (
-    <section className="hero" id="home">
-      {/* decorative shapes */}
-      <div className="hero-decor tri-1 reveal reveal-scale delay-500"></div>
-      <div className="hero-decor tri-2 reveal reveal-scale delay-600"></div>
-      <div className="hero-decor tri-3 reveal reveal-scale delay-700"></div>
-      <div className="hero-decor blob-purple reveal reveal-scale delay-400"></div>
+    <section className="hero" id="home" aria-label="Hero">
+      {/* Decorative shapes */}
+      <div className="hero-decor tri-1 reveal reveal-scale delay-500" aria-hidden="true" />
+      <div className="hero-decor tri-2 reveal reveal-scale delay-600" aria-hidden="true" />
+      <div className="hero-decor tri-3 reveal reveal-scale delay-700" aria-hidden="true" />
+      <div className="hero-decor blob-purple reveal reveal-scale delay-400" aria-hidden="true" />
 
       <div className="container hero-content">
-        {/* floating avatars */}
-        <div className="floating-avatars">
+        {/* Floating avatars */}
+        <div className="floating-avatars" aria-hidden="true">
           <div className="float-avatar-wrap av-1 reveal reveal-scale delay-300">
-            <img src={avatar1} alt="team member" className="float-avatar" />
+            <img src={avatar1} alt="" className="float-avatar" loading="eager" />
           </div>
           <div className="float-avatar-wrap av-2 reveal reveal-scale delay-400">
-            <img src={avatar2} alt="team member" className="float-avatar" />
+            <img src={avatar2} alt="" className="float-avatar" loading="eager" />
           </div>
           <div className="float-avatar-wrap av-3 reveal reveal-scale delay-500">
-            <img src={avatar3} alt="team member" className="float-avatar" />
+            <img src={avatar3} alt="" className="float-avatar" loading="eager" />
           </div>
           <div className="float-avatar-wrap av-4 reveal reveal-scale delay-600">
-            <img src={avatar4} alt="team member" className="float-avatar" />
+            <img src={avatar4} alt="" className="float-avatar" loading="eager" />
           </div>
           <div className="float-avatar-wrap av-5 reveal reveal-scale delay-700">
-            <img src={avatar5} alt="team member" className="float-avatar" />
+            <img src={avatar5} alt="" className="float-avatar" loading="eager" />
           </div>
         </div>
 
@@ -41,7 +41,7 @@ function Hero() {
             we're <span className="highlight">changing</span> the
             <br />
             <span className="highlight green-text">Status Quo</span> with
-            <span className="hero-blob-inline"></span>
+            <span className="hero-blob-inline" aria-hidden="true" />
           </h1>
 
           <p className="hero-subtitle reveal reveal-up delay-200">
@@ -56,10 +56,10 @@ function Hero() {
 
           <div className="hero-avatars-stack reveal reveal-up delay-500">
             <div className="stacked-avatars">
-              <img src={avatar1} alt="" />
-              <img src={avatar2} alt="" />
-              <img src={avatar3} alt="" />
-              <img src={avatar4} alt="" />
+              <img src={avatar1} alt="Happy client" loading="lazy" />
+              <img src={avatar2} alt="Happy client" loading="lazy" />
+              <img src={avatar3} alt="Happy client" loading="lazy" />
+              <img src={avatar4} alt="Happy client" loading="lazy" />
             </div>
             <span className="avatar-count">500+ Happy Clients</span>
           </div>

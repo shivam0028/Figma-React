@@ -1,3 +1,6 @@
+/* ============================================
+   NAVBAR
+   ============================================ */
 .navbar {
   position: sticky;
   top: 0;
@@ -6,10 +9,9 @@
   -webkit-backdrop-filter: blur(24px) saturate(190%);
   backdrop-filter: blur(24px) saturate(190%);
   padding: 22px 0;
-  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  position: relative;
+  transition: all 0.6s var(--ease-out-expo);
   overflow: hidden;
-  animation: navbar-entrance 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: navbar-entrance 0.8s var(--ease-out-expo) both;
 }
 
 @keyframes navbar-entrance {
@@ -23,9 +25,10 @@
   }
 }
 
+/* --- Navbar Glow Decorations --- */
 .navbar-glow {
   position: absolute;
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   filter: blur(40px);
   z-index: -1;
   pointer-events: none;
@@ -52,23 +55,16 @@
 }
 
 @keyframes glow-float-1 {
-  0% {
-    transform: translate(0, 0) scale(1);
-  }
-  100% {
-    transform: translate(60px, 20px) scale(1.2);
-  }
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(60px, 20px) scale(1.2); }
 }
 
 @keyframes glow-float-2 {
-  0% {
-    transform: translate(0, 0) scale(1);
-  }
-  100% {
-    transform: translate(-50px, -20px) scale(0.9);
-  }
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-50px, -20px) scale(0.9); }
 }
 
+/* --- Bottom Gradient Line --- */
 .navbar::after {
   content: '';
   position: absolute;
@@ -90,20 +86,18 @@
 }
 
 @keyframes laser-flow {
-  0% {
-    background-position: 0% 50%;
-  }
-  100% {
-    background-position: 200% 50%;
-  }
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
 }
 
+/* --- Scrolled State --- */
 .navbar.scrolled {
   background: var(--nav-bg-scrolled);
   padding: 12px 0;
   box-shadow: 0 16px 40px -15px rgba(26, 26, 46, 0.12);
 }
 
+/* --- Inner Layout --- */
 .navbar-inner {
   display: flex;
   align-items: center;
@@ -112,15 +106,18 @@
   z-index: 2;
 }
 
+/* ============================================
+   LOGO
+   ============================================ */
 .navbar-logo {
   font-size: 1.45rem;
   font-weight: 800;
   color: var(--text-dark);
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-md);
   position: relative;
-  transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: all var(--transition-base);
   -webkit-user-select: none;
   user-select: none;
 }
@@ -134,9 +131,9 @@
 .logo-letter {
   display: inline-block;
   transform-origin: bottom;
-  animation: letter-entrance 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation: letter-entrance 0.5s var(--ease-spring) both;
   animation-delay: calc(0.1s + var(--index) * 0.04s);
-  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: all 0.3s var(--ease-spring);
 }
 
 @keyframes letter-entrance {
@@ -151,26 +148,21 @@
 }
 
 .navbar-logo:hover .logo-letter {
-  animation: letter-wave 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: letter-wave 0.6s var(--ease-spring);
   animation-delay: calc(var(--index) * 0.04s);
   color: var(--accent-green);
 }
 
 @keyframes letter-wave {
-  0%, 100% {
-    transform: translateY(0) scale(1);
-  }
-  50% {
-    transform: translateY(-8px) scale(1.15);
-    color: var(--accent-purple);
-  }
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-8px) scale(1.15); color: var(--accent-purple); }
 }
 
 .logo-dot {
   width: 12px;
   height: 12px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent-green), #52b788);
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--accent-green), var(--accent-green-light));
   display: inline-block;
   position: relative;
   box-shadow: 0 0 10px rgba(45, 106, 79, 0.3);
@@ -189,7 +181,7 @@
   width: 22px;
   height: 22px;
   border: 1px dashed rgba(45, 106, 79, 0.4);
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   animation: orbit-spin 3.5s linear infinite;
   box-sizing: border-box;
   transition: all 0.4s ease;
@@ -207,7 +199,7 @@
   left: 4px;
   width: 5px;
   height: 5px;
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   background: var(--accent-coral);
   box-shadow: 0 0 8px var(--accent-coral);
   animation: orbit-spin 3.5s linear infinite;
@@ -215,14 +207,13 @@
 }
 
 @keyframes orbit-spin {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
 
+/* ============================================
+   NAV LINKS
+   ============================================ */
 .navbar-links {
   display: flex;
   align-items: center;
@@ -234,20 +225,21 @@
 }
 
 .navbar-links li a {
-  font-size: 0.95rem;
+  font-size: var(--text-base);
   font-weight: 600;
   color: var(--text-body);
   padding: 10px 20px;
-  border-radius: 24px;
+  border-radius: var(--radius-xl);
   display: inline-block;
   overflow: hidden;
   height: 42px;
   line-height: 22px;
   position: relative;
   z-index: 1;
-  transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: all var(--transition-base);
 }
 
+/* Hover background pill */
 .navbar-links li a::before {
   content: '';
   position: absolute;
@@ -257,13 +249,13 @@
   bottom: 0;
   background: rgba(45, 106, 79, 0.08);
   border: 1px solid rgba(45, 106, 79, 0.08);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2), 
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2),
               0 8px 20px -8px rgba(45, 106, 79, 0.2);
-  border-radius: 24px;
+  border-radius: var(--radius-xl);
   z-index: -1;
   opacity: 0;
   transform: scale(0.8) translateY(5px);
-  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: all 0.4s var(--ease-spring);
 }
 
 .navbar-links li a:hover::before {
@@ -271,6 +263,7 @@
   transform: scale(1) translateY(0);
 }
 
+/* 3D text flip on hover */
 .navbar-links li a span {
   position: relative;
   display: block;
@@ -299,6 +292,7 @@
   transform: rotateX(0deg);
 }
 
+/* Hover underline dot */
 .navbar-links li a::after {
   content: '';
   position: absolute;
@@ -310,7 +304,7 @@
   background: var(--accent-green);
   border-radius: 2px;
   opacity: 0;
-  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: all 0.3s var(--ease-spring);
 }
 
 .navbar-links li a:hover::after {
@@ -319,53 +313,45 @@
   bottom: 6px;
 }
 
-.nav-cta {
-  background: linear-gradient(135deg, var(--text-dark) 0%, #202035 50%, var(--accent-green) 100%) !important;
-  background-size: 200% 200% !important;
-  color: var(--white) !important;
-  padding: 10px 28px !important;
-  border-radius: 30px !important;
-  font-weight: 700 !important;
+/* ============================================
+   CTA BUTTON (in navbar)
+   ============================================ */
+.navbar-links li a.nav-cta {
+  background: linear-gradient(135deg, var(--text-dark) 0%, #202035 50%, var(--accent-green) 100%);
+  background-size: 200% 200%;
+  color: var(--white);
+  padding: 10px 28px;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
   position: relative;
   overflow: hidden;
-  height: auto !important;
+  height: auto;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  animation: cta-nebula-flow 6s ease infinite alternate, cta-pulse 3s infinite;
-  transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+  animation: cta-nebula-flow 6s ease infinite alternate, cta-pulse 3s 3;
+  transition: all var(--transition-base);
 }
 
 @keyframes cta-nebula-flow {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 @keyframes cta-pulse {
-  0% {
-    box-shadow: 0 4px 15px rgba(26, 26, 46, 0.15), 0 0 0 0 rgba(45, 106, 79, 0.45);
-  }
-  70% {
-    box-shadow: 0 4px 20px rgba(26, 26, 46, 0.15), 0 0 0 12px rgba(45, 106, 79, 0);
-  }
-  100% {
-    box-shadow: 0 4px 15px rgba(26, 26, 46, 0.15), 0 0 0 0 rgba(45, 106, 79, 0);
-  }
+  0% { box-shadow: 0 4px 15px rgba(26, 26, 46, 0.15), 0 0 0 0 rgba(45, 106, 79, 0.45); }
+  70% { box-shadow: 0 4px 20px rgba(26, 26, 46, 0.15), 0 0 0 12px rgba(45, 106, 79, 0); }
+  100% { box-shadow: 0 4px 15px rgba(26, 26, 46, 0.15), 0 0 0 0 rgba(45, 106, 79, 0); }
 }
 
-.nav-cta span {
+.navbar-links li a.nav-cta span {
   display: inline-block;
-  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 0.3s var(--ease-smooth);
   position: relative;
   z-index: 1;
 }
 
-.nav-cta::before {
+/* Shimmer sweep */
+.navbar-links li a.nav-cta::before {
   content: '';
   position: absolute;
   top: -50%;
@@ -374,32 +360,41 @@
   height: 200%;
   background: rgba(255, 255, 255, 0.3);
   transform: rotate(30deg);
-  transition: all 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: all 0.6s var(--ease-smooth);
   opacity: 0.8;
   z-index: 2;
 }
 
-.nav-cta:hover {
-  transform: translateY(-3px) scale(1.03) !important;
-  box-shadow: 0 12px 28px rgba(45, 106, 79, 0.45);
+.navbar-links li a.nav-cta:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: var(--shadow-green-lg);
   border-color: rgba(255, 255, 255, 0.2);
 }
 
-.nav-cta:hover::before {
+.navbar-links li a.nav-cta:hover::before {
   left: 150%;
 }
 
-.nav-cta:active {
-  transform: translateY(-1px) scale(0.97) !important;
+.navbar-links li a.nav-cta:active {
+  transform: translateY(-1px) scale(0.97);
 }
 
-.nav-cta span::before {
-  display: none !important;
-}
-.nav-cta:hover span {
-  transform: scale(1.05) translateY(0) !important;
+.navbar-links li a.nav-cta span::before {
+  display: none;
 }
 
+.navbar-links li a.nav-cta:hover span {
+  transform: scale(1.05) translateY(0);
+}
+
+/* Disable the underline dot on CTA */
+.navbar-links li a.nav-cta::after {
+  display: none;
+}
+
+/* ============================================
+   HAMBURGER
+   ============================================ */
 .hamburger {
   display: none;
   flex-direction: column;
@@ -422,8 +417,8 @@
   width: 100%;
   height: 2px;
   background: var(--text-dark);
-  border-radius: 4px;
-  transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  border-radius: var(--radius-sm);
+  transition: all 0.4s var(--ease-smooth);
   transform-origin: right;
 }
 
@@ -442,6 +437,19 @@
   background: var(--accent-green);
 }
 
+/* ============================================
+   NAVBAR RIGHT SECTION
+   ============================================ */
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-base);
+  z-index: 102;
+}
+
+/* ============================================
+   MOBILE MENU
+   ============================================ */
 @media (max-width: 768px) {
   .hamburger {
     display: flex;
@@ -453,18 +461,19 @@
     left: 0;
     width: 100%;
     height: 100vh;
-    background: var(--bg-primary);
+    height: 100dvh;
+    background: var(--bg-body);
     -webkit-backdrop-filter: blur(30px);
     backdrop-filter: blur(30px);
     flex-direction: column;
     justify-content: center;
-    padding: 100px 32px 32px;
-    gap: 20px;
+    padding: 100px var(--space-2xl) var(--space-2xl);
+    gap: var(--space-lg);
     transform: translateY(-100%) scaleY(0);
     transform-origin: top;
     opacity: 0;
     visibility: hidden;
-    transition: all 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.65s var(--ease-out-expo);
     box-shadow: 0 30px 60px rgba(26, 26, 46, 0.15);
   }
 
@@ -498,19 +507,20 @@
     display: block;
     width: 100%;
     text-align: center;
-    padding: 16px;
+    padding: var(--space-base);
     font-size: 1.2rem;
-    border-radius: 16px;
+    border-radius: var(--radius-md);
     background: rgba(45, 106, 79, 0.03);
     border: 1px solid rgba(45, 106, 79, 0.05);
     height: auto;
   }
 
   .navbar-links li a span {
-    transform: none !important;
+    transform: none;
   }
+
   .navbar-links li a span::before {
-    display: none !important;
+    display: none;
   }
 
   .navbar-links li a:hover {
@@ -523,17 +533,9 @@
     display: none;
   }
 
-  .nav-cta {
+  .navbar-links li a.nav-cta {
     margin-top: 10px;
     width: 100%;
     box-shadow: 0 10px 20px rgba(45, 106, 79, 0.15);
   }
-}
-
-/* Theme Toggle Button Styles */
-.navbar-right {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  z-index: 102;
 }

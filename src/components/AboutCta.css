@@ -1,12 +1,15 @@
+/* ============================================
+   ABOUT CTA SECTION
+   ============================================ */
 .about-cta {
-  padding: 80px 0;
+  padding: var(--space-6xl) 0;
   background: var(--bg-primary);
 }
 
 .about-cta-inner {
   display: flex;
   align-items: center;
-  gap: 60px;
+  gap: var(--space-5xl);
 }
 
 .about-cta-images {
@@ -23,17 +26,17 @@
 
 .cta-avatar-wrap {
   position: absolute;
-  border-radius: 50%;
-  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border-radius: var(--radius-full);
+  transition: transform 0.4s var(--ease-out-back);
 }
 
 .cta-avatar {
   width: 100%;
   height: 100%;
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   object-fit: cover;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
-  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.4s var(--ease-out-back), box-shadow 0.4s ease;
   cursor: pointer;
   display: block;
 }
@@ -44,10 +47,10 @@
 
 .cta-avatar-wrap:hover .cta-avatar {
   transform: scale(1.18);
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.22);
+  box-shadow: var(--shadow-xl);
 }
 
-/* colored ring accents on avatar circles */
+/* Colored ring accents */
 .cta-av-1 {
   width: 140px;
   height: 140px;
@@ -103,28 +106,51 @@
   50% { transform: translateY(-10px) rotate(2deg); }
 }
 
+/* --- Text Content --- */
 .about-cta-text {
   flex: 1;
 }
 
 .about-cta-text h2 {
-  font-size: 2.5rem;
+  font-size: var(--text-4xl);
   font-weight: 800;
   line-height: 1.2;
-  margin-bottom: 18px;
+  margin-bottom: var(--space-lg);
   color: var(--text-dark);
-}
-
-.green-accent {
-  color: var(--accent-green);
+  letter-spacing: -0.02em;
 }
 
 .about-cta-text p {
-  font-size: 1rem;
+  font-size: var(--text-md);
   color: var(--text-body);
   line-height: 1.7;
-  margin-bottom: 28px;
+  margin-bottom: var(--space-2xl);
   max-width: 450px;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 1024px) {
+  .about-cta-inner {
+    gap: var(--space-3xl);
+  }
+
+  .cta-av-1 {
+    width: 120px;
+    height: 120px;
+  }
+
+  .cta-av-2 {
+    width: 95px;
+    height: 95px;
+    left: 130px;
+  }
+
+  .cta-av-3 {
+    width: 85px;
+    height: 85px;
+  }
 }
 
 @media (max-width: 900px) {

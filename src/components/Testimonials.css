@@ -1,48 +1,59 @@
+/* ============================================
+   TESTIMONIALS SECTION
+   ============================================ */
 .testimonials-section {
-  padding: 80px 0;
+  padding: var(--space-6xl) 0;
   background: var(--bg-secondary);
 }
 
 .testimonials-header {
   text-align: center;
-  margin-bottom: 50px;
+  margin-bottom: var(--space-4xl);
 }
 
 .testimonials-header h2 {
-  font-size: 2.4rem;
+  font-size: var(--text-3xl);
   font-weight: 800;
   line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
-/* single featured card */
+/* --- Featured Card --- */
 .testimonial-featured {
   display: flex;
   align-items: center;
-  gap: 50px;
+  gap: var(--space-4xl);
   max-width: 900px;
   margin: 0 auto;
   background: var(--bg-card);
-  border-radius: 20px;
-  padding: 40px;
-  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.06);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3xl);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.4s var(--ease-out-expo), box-shadow 0.4s ease;
 }
 
+.testimonial-featured:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* --- Left Column (Avatar) --- */
 .testimonial-featured-left {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
+  gap: var(--space-lg);
   flex-shrink: 0;
 }
 
 .featured-avatar-wrapper {
   width: 120px;
   height: 120px;
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   overflow: hidden;
   border: 4px solid var(--accent-green);
   box-shadow: 0 6px 24px rgba(45, 106, 79, 0.2);
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.4s var(--ease-out-expo);
 }
 
 .testimonial-featured-left:hover .featured-avatar-wrapper {
@@ -55,27 +66,34 @@
   object-fit: cover;
 }
 
+/* --- Side Avatar Selector --- */
 .testimonial-side-avatars {
   display: flex;
-  gap: 8px;
+  gap: var(--space-sm);
 }
 
 .side-av {
   width: 36px;
   height: 36px;
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   object-fit: cover;
   cursor: pointer;
   border: 2px solid transparent;
   opacity: 0.5;
-  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
-              border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
-              transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transition: opacity 0.3s var(--ease-out-expo),
+              border-color 0.3s var(--ease-out-expo),
+              transform 0.4s var(--ease-out-back);
 }
 
 .side-av:hover {
   opacity: 0.9;
   transform: scale(1.2) rotate(6deg);
+}
+
+.side-av:focus-visible {
+  opacity: 0.9;
+  outline: 2px solid var(--accent-green);
+  outline-offset: 2px;
 }
 
 .side-av.active {
@@ -84,6 +102,7 @@
   transform: scale(1.15);
 }
 
+/* --- Right Column (Quote) --- */
 .testimonial-featured-right {
   flex: 1;
 }
@@ -96,47 +115,66 @@
 }
 
 .featured-text {
-  font-size: 0.95rem;
+  font-size: var(--text-base);
   color: var(--text-body);
   line-height: 1.75;
-  margin: 8px 0 6px;
+  margin: var(--space-sm) 0 6px;
 }
 
 .featured-quote-end {
   font-size: 2.5rem;
   color: var(--accent-green);
   text-align: right;
-  line-height: 1;
+  line-height: 0.5;
   font-weight: 800;
+  margin-bottom: var(--space-sm);
 }
 
 .featured-author {
-  margin-top: 18px;
-  padding-top: 16px;
+  margin-top: var(--space-lg);
+  padding-top: var(--space-base);
   border-top: 1px solid var(--border-light);
 }
 
 .featured-author h4 {
-  font-size: 0.95rem;
+  font-size: var(--text-base);
   font-weight: 700;
   color: var(--text-dark);
 }
 
 .featured-author span {
-  font-size: 0.8rem;
+  font-size: var(--text-xs);
   color: var(--text-light);
 }
 
+/* --- Star Ratings --- */
+.testimonial-stars {
+  display: flex;
+  gap: 2px;
+  margin-top: var(--space-md);
+}
+
+.star {
+  color: #f59e0b;
+  font-size: 1rem;
+  transition: transform 0.2s var(--ease-out-back);
+}
+
+.star:hover {
+  transform: scale(1.3);
+}
+
+/* --- Nav Arrows --- */
 .testimonial-nav {
   display: flex;
-  gap: 10px;
-  margin-top: 18px;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
 }
 
 .nav-arrow {
   width: 40px;
   height: 40px;
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   background: var(--bg-secondary);
   border: 1px solid var(--border-light);
   font-size: 1rem;
@@ -144,7 +182,7 @@
   align-items: center;
   justify-content: center;
   color: var(--text-dark);
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.4s var(--ease-out-expo);
 }
 
 .nav-arrow:hover {
@@ -154,9 +192,13 @@
   box-shadow: 0 4px 12px rgba(26, 26, 46, 0.12);
 }
 
-/* Review active transitions */
+.nav-arrow:active {
+  transform: scale(0.95);
+}
+
+/* --- Transition Animation --- */
 .anim-fade-slide-in {
-  animation: fadeSlideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: fadeSlideIn 0.5s var(--ease-out-expo) both;
 }
 
 @keyframes fadeSlideIn {
@@ -170,14 +212,21 @@
   }
 }
 
+/* ============================================
+   RESPONSIVE
+   ============================================ */
 @media (max-width: 768px) {
   .testimonial-featured {
     flex-direction: column;
     text-align: center;
-    padding: 30px 24px;
+    padding: var(--space-2xl) var(--space-xl);
   }
 
   .testimonial-nav {
+    justify-content: center;
+  }
+
+  .testimonial-stars {
     justify-content: center;
   }
 

@@ -1,6 +1,10 @@
+/* ============================================
+   DESIGN TOKENS
+   ============================================ */
 :root {
+  /* --- Colors --- */
   --bg-body: #ffffff;
-  --bg-primary: transparent;
+  --bg-primary: #ffffff;
   --bg-secondary: rgba(45, 106, 79, 0.03);
   --bg-dark: #1a1a2e;
   --bg-card: #ffffff;
@@ -10,17 +14,73 @@
   --text-body: #555555;
   --text-light: #888888;
   --accent-green: #2d6a4f;
+  --accent-green-light: #52b788;
   --accent-coral: #ff6b6b;
   --accent-purple: #7b2cbf;
   --border-light: #e0e0e0;
   --white: #ffffff;
-  --font-main: 'Plus Jakarta Sans', sans-serif;
   --grid-dot-color: rgba(45, 106, 79, 0.09);
+
+  /* --- Typography --- */
+  --font-main: 'Plus Jakarta Sans', sans-serif;
+  --text-xs: 0.75rem;    /* 12px */
+  --text-sm: 0.85rem;    /* ~14px */
+  --text-base: 0.95rem;  /* ~15px */
+  --text-md: 1rem;       /* 16px */
+  --text-lg: 1.1rem;     /* ~18px */
+  --text-xl: 1.3rem;     /* ~21px */
+  --text-2xl: 2rem;      /* 32px */
+  --text-3xl: 2.4rem;    /* ~38px */
+  --text-4xl: 2.5rem;    /* 40px */
+  --text-5xl: 3.2rem;    /* ~51px */
+
+  /* --- Spacing Scale --- */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-base: 16px;
+  --space-lg: 20px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+  --space-3xl: 40px;
+  --space-4xl: 48px;
+  --space-5xl: 60px;
+  --space-6xl: 80px;
+  --space-7xl: 96px;
+
+  /* --- Shadows --- */
+  --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow-sm: 0 4px 15px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 6px 24px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.12);
+  --shadow-xl: 0 20px 48px rgba(0, 0, 0, 0.16);
+  --shadow-green: 0 8px 24px rgba(45, 106, 79, 0.25);
+  --shadow-green-lg: 0 12px 28px rgba(45, 106, 79, 0.4);
+
+  /* --- Border Radius --- */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-pill: 30px;
+  --radius-full: 50%;
+
+  /* --- Transitions --- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-back: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-fast: 0.2s ease;
+  --transition-base: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* ============================================
+   DARK MODE TOKENS
+   ============================================ */
 body.dark-mode {
   --bg-body: #121214;
-  --bg-primary: transparent;
+  --bg-primary: #121214;
   --bg-secondary: rgba(255, 255, 255, 0.02);
   --bg-dark: #1f1f23;
   --bg-card: #1f1f23;
@@ -33,10 +93,19 @@ body.dark-mode {
   --grid-dot-color: rgba(255, 255, 255, 0.045);
 }
 
-* {
+/* ============================================
+   GLOBAL RESET & BASE
+   ============================================ */
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -48,14 +117,60 @@ body {
   background-attachment: fixed;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Theme transition for key elements */
+section, .navbar, .testimonial-featured, .newsletter-card, .footer,
+.service-row, .progress-section, h1, h2, h3, h4, p, a, span, button, input {
   transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
 }
 
-/* Selective transition for key elements during theme switch */
-section, .navbar, .testimonial-featured, .newsletter-card, .footer, .service-row, .progress-section, h1, h2, h3, h4, p, a, span, button, input {
-  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+/* ============================================
+   SELECTION & SCROLLBAR
+   ============================================ */
+::selection {
+  background: rgba(45, 106, 79, 0.2);
+  color: var(--text-dark);
 }
 
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-body);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-light);
+  border-radius: var(--radius-sm);
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-green);
+}
+
+/* ============================================
+   FOCUS VISIBLE (Accessibility)
+   ============================================ */
+:focus-visible {
+  outline: 2px solid var(--accent-green);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent-green);
+  outline-offset: 3px;
+}
+
+/* ============================================
+   BASE ELEMENTS
+   ============================================ */
 a {
   text-decoration: none;
   color: inherit;
@@ -74,25 +189,37 @@ button {
   cursor: pointer;
   border: none;
   font-family: inherit;
+  background: none;
 }
 
 input {
   font-family: inherit;
 }
 
+/* ============================================
+   LAYOUT UTILITIES
+   ============================================ */
 .container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 var(--space-xl);
 }
 
 @media (max-width: 768px) {
   .container {
-    padding: 0 16px;
+    padding: 0 var(--space-base);
   }
 }
 
-/* Floating FAB Theme Toggle Button */
+/* Shared accent class */
+.green-accent,
+.green-text {
+  color: var(--accent-green);
+}
+
+/* ============================================
+   FLOATING FAB THEME TOGGLE
+   ============================================ */
 .theme-toggle {
   position: fixed;
   bottom: 30px;
@@ -102,21 +229,21 @@ input {
   border: 1px solid var(--border-light);
   width: 50px;
   height: 50px;
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--text-dark);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: var(--shadow-md);
+  transition: all 0.4s var(--ease-spring);
 }
 
 .theme-toggle:hover {
   background: var(--text-dark);
-  color: var(--bg-primary);
+  color: var(--white);
   transform: scale(1.12) rotate(15deg);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--shadow-xl);
 }
 
 .theme-toggle:active {
@@ -126,21 +253,23 @@ input {
 .theme-toggle svg {
   width: 22px;
   height: 22px;
-  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 0.5s var(--ease-spring);
 }
 
 .theme-toggle:hover svg {
   transform: scale(1.08);
 }
 
-/* Ambient Background Glow Blobs */
+/* ============================================
+   AMBIENT BACKGROUND GLOW BLOBS
+   ============================================ */
 .ambient-glow {
   position: fixed;
   width: 50vw;
   height: 50vw;
   max-width: 600px;
   max-height: 600px;
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   filter: blur(120px);
   pointer-events: none;
   z-index: -2;
@@ -186,4 +315,11 @@ body.dark-mode .ambient-glow {
 @keyframes glowMove3 {
   0% { transform: translate(0, 0) scale(1); }
   100% { transform: translate(-5vw, 8vh) scale(0.9); }
+}
+
+/* ============================================
+   BODY SCROLL LOCK (Mobile Menu)
+   ============================================ */
+body.menu-open {
+  overflow: hidden;
 }

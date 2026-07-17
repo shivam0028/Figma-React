@@ -2,50 +2,57 @@
   overflow-x: hidden;
 }
 
-/* Scroll Reveal Utilities */
+/* ============================================
+   SCROLL REVEAL SYSTEM
+   ============================================ */
 .reveal {
   opacity: 0;
   transition-property: opacity, transform;
-  transition-duration: 1.0s;
-  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  transition-duration: 0.7s;
+  transition-timing-function: var(--ease-out-expo);
   will-change: transform, opacity;
 }
 
-/* Animations configurations */
+/* Direction variants */
 .reveal-fade {
   transform: none;
 }
 
 .reveal-up {
-  transform: translateY(50px);
+  transform: translateY(30px);
 }
 
 .reveal-down {
-  transform: translateY(-50px);
+  transform: translateY(-30px);
 }
 
 .reveal-left {
-  transform: translateX(-50px);
+  transform: translateX(-30px);
 }
 
 .reveal-right {
-  transform: translateX(50px);
+  transform: translateX(30px);
 }
 
 .reveal-scale {
   transform: scale(0.92);
 }
 
-/* Active State (In View) */
+/* Active State */
 .reveal.in-view {
   opacity: 1;
   transform: translate(0) scale(1);
 }
 
-/* Stagger Delay Utilities */
+/* ============================================
+   STAGGER DELAY UTILITIES
+   ============================================ */
 .delay-100 { transition-delay: 100ms; }
+.delay-150 { transition-delay: 150ms; }
 .delay-200 { transition-delay: 200ms; }
+.delay-250 { transition-delay: 250ms; }
 .delay-300 { transition-delay: 300ms; }
+.delay-350 { transition-delay: 350ms; }
 .delay-400 { transition-delay: 400ms; }
 .delay-500 { transition-delay: 500ms; }
 .delay-600 { transition-delay: 600ms; }
@@ -54,7 +61,7 @@
 .delay-900 { transition-delay: 900ms; }
 .delay-1000 { transition-delay: 1000ms; }
 
-/* Custom slow transition for specific premium items */
+/* Premium slow reveal for hero elements */
 .reveal-slow {
-  transition-duration: 1.4s;
+  transition-duration: 1.2s;
 }

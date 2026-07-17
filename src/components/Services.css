@@ -1,36 +1,45 @@
+/* ============================================
+   SERVICES SECTION
+   ============================================ */
 .services-section {
-  padding: 80px 0;
+  padding: var(--space-6xl) 0;
   background: var(--bg-primary);
 }
 
 .services-header {
   text-align: center;
-  margin-bottom: 50px;
+  margin-bottom: var(--space-4xl);
 }
 
 .services-avatar-row {
   display: flex;
   justify-content: center;
-  gap: 10px;
-  margin-bottom: 20px;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
 }
 
 .svc-av {
   width: 48px;
   height: 48px;
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   object-fit: cover;
   border: 3px solid var(--white);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s var(--ease-out-back);
+}
+
+.svc-av:hover {
+  transform: scale(1.15) rotate(5deg);
 }
 
 .services-header h2 {
-  font-size: 2.5rem;
+  font-size: var(--text-4xl);
   font-weight: 800;
   line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
-/* row list layout */
+/* --- Row List Layout --- */
 .services-list {
   max-width: 800px;
   margin: 0 auto;
@@ -40,21 +49,21 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 28px 16px;
+  padding: var(--space-2xl) var(--space-base);
   border-bottom: 1px dashed var(--border-light);
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.4s var(--ease-out-expo);
   background: transparent;
+  border-radius: var(--radius-md);
 }
 
 .service-row:first-child {
   border-top: 1px dashed var(--border-light);
 }
 
+/* FIX: Use transform instead of padding change to prevent layout shift */
 .service-row:hover {
   background: rgba(45, 106, 79, 0.04);
-  padding-left: 28px;
-  padding-right: 28px;
-  border-radius: 16px;
+  transform: translateX(12px);
   box-shadow: 0 10px 30px -10px rgba(45, 106, 79, 0.1);
   border-bottom-color: transparent;
 }
@@ -62,18 +71,18 @@
 .service-row-left {
   display: flex;
   align-items: flex-start;
-  gap: 20px;
+  gap: var(--space-lg);
   flex: 1;
 }
 
 .service-number {
-  font-size: 0.8rem;
+  font-size: var(--text-xs);
   font-weight: 700;
   color: var(--text-light);
   min-width: 24px;
   padding-top: 3px;
   display: inline-block;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.4s var(--ease-out-expo);
 }
 
 .service-row:hover .service-number {
@@ -82,10 +91,10 @@
 }
 
 .service-row-left h3 {
-  font-size: 1.1rem;
+  font-size: var(--text-lg);
   font-weight: 700;
   color: var(--text-dark);
-  margin-bottom: 4px;
+  margin-bottom: var(--space-xs);
   transition: color 0.3s ease;
 }
 
@@ -94,7 +103,7 @@
 }
 
 .service-row-left p {
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   color: var(--text-body);
   line-height: 1.6;
   max-width: 400px;
@@ -103,7 +112,7 @@
 .service-row-right {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: var(--space-base);
   flex-shrink: 0;
 }
 
@@ -122,7 +131,7 @@
 .service-arrow {
   font-size: 1.2rem;
   color: var(--text-light);
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.4s var(--ease-out-expo);
 }
 
 .service-row:hover .service-arrow {
@@ -130,15 +139,22 @@
   transform: translateX(10px);
 }
 
+/* ============================================
+   RESPONSIVE
+   ============================================ */
 @media (max-width: 600px) {
   .services-header h2 {
-    font-size: 2rem;
+    font-size: var(--text-2xl);
   }
 
   .service-row {
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
+    gap: var(--space-md);
+  }
+
+  .service-row:hover {
+    transform: translateX(0) translateY(-2px);
   }
 
   .service-row-right {

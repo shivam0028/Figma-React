@@ -3,12 +3,12 @@ import { footerLinks } from '../data';
 
 function Footer() {
   return (
-    <footer className="footer" id="contact">
+    <footer className="footer" id="contact" role="contentinfo">
       <div className="container">
         <div className="footer-top">
           <div className="footer-brand">
             <h3 className="footer-logo">
-              <span className="logo-dot"></span> StatusQuo
+              <span className="footer-logo-dot" aria-hidden="true" /> StatusQuo
             </h3>
             <p>
               Building digital experiences that matter. We combine creativity and
@@ -34,13 +34,13 @@ function Footer() {
             <ul>
               <li><a href="#">34 Patel Nagar 2.0</a></li>
               <li><a href="#">Bhopal, MP 462045</a></li>
-              <li><a href="#">info@statusquo.com</a></li>
+              <li><a href="mailto:info@statusquo.com">info@statusquo.com</a></li>
             </ul>
           </div>
         </div>
 
         <div className="footer-bottom">
-          <p>&copy; 2024 StatusQuo. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} StatusQuo. All rights reserved.</p>
         </div>
       </div>
     </footer>
